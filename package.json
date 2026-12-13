@@ -1,0 +1,39 @@
+{
+  "name": "drawing-mannequin",
+  "productName": "DrawingMannequin",
+  "version": "1.0.0",
+  "description": "3D 데생 인형",
+  "main": "electron/main.cjs",
+  "author": "kimhyunsu0326",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2020 --outfile=www/app.js",
+    "dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=www/app.js --sourcemap",
+    "electron": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win portable --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "build": {
+    "appId": "com.kimhyunsu.drawingmannequin",
+    "productName": "DrawingMannequin",
+    "directories": { "output": "dist-electron" },
+    "files": ["electron/**", "www/**", "package.json", "!node_modules/**"],
+    "win": {
+      "target": "portable",
+      "artifactName": "DrawingMannequin-Windows.exe"
+    }
+  }
+}

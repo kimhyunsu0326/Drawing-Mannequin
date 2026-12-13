@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>데생 인형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">데생 인형</div>
+    <div class="seg" id="modeSeg"></div>
+    <div class="seg" id="subSeg"></div>
+    <div class="spacer"></div>
+    <div class="seg" id="histSeg"></div>
+  </header>
+  <aside id="left" class="panel">
+    <div class="tabs" id="leftTabs"></div>
+    <div class="panel-body" id="leftBody"></div>
+  </aside>
+  <main id="view">
+    <div id="hint"></div>
+    <div id="joy" class="hidden">
+      <div id="joyPad"><div id="joyKnob"></div></div>
+      <div id="joyUD">
+        <button id="joyUp" type="button">위</button>
+        <button id="joyDown" type="button">아래</button>
+      </div>
+    </div>
+  </main>
+  <aside id="right" class="panel">
+    <div class="panel-title">속성</div>
+    <div class="panel-body" id="rightBody"></div>
+  </aside>
+  <nav id="mobNav"></nav>
+</div>
+<div id="toast"></div>
+<div id="modal" class="hidden"><div class="modal-box" id="modalBox"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

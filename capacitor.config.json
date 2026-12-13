@@ -1,0 +1,8 @@
+{
+  "appId": "com.kimhyunsu.drawingmannequin",
+  "appName": "데생 인형",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#111111"
+  }
+}

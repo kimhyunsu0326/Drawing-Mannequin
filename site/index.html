@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데생 인형 다운로드</title>
+<style>
+  :root { --red: #d32f2f; --white: #ffffff; --black: #111111; --oak: #c09060; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--white); font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; }
+  header { border-bottom: 4px solid var(--red); padding: 36px 20px 28px; text-align: center; }
+  h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: 2px; }
+  .sub { color: var(--oak); font-size: 15px; }
+  main { max-width: 560px; margin: 0 auto; padding: 32px 20px 60px; }
+  .ver { text-align: center; font-size: 20px; margin-bottom: 28px; }
+  .ver b { color: var(--red); }
+  a.dl { display: flex; align-items: center; justify-content: center; gap: 14px; background: var(--red); color: var(--white); text-decoration: none;
+    font-size: 21px; font-weight: 700; padding: 22px 18px; border-radius: 12px; margin-bottom: 18px; border: 2px solid var(--red); }
+  a.dl:active { background: var(--black); }
+  a.dl svg { width: 30px; height: 30px; fill: var(--white); flex-shrink: 0; }
+  .box { border: 2px solid var(--oak); border-radius: 12px; padding: 16px 18px; margin-top: 30px; line-height: 1.7; font-size: 14px; }
+  .box h2 { margin: 0 0 6px; font-size: 16px; color: var(--oak); }
+  .box ol { margin: 0; padding-left: 20px; }
+  footer { text-align: center; color: var(--oak); font-size: 12px; padding-bottom: 30px; }
+  footer a { color: var(--oak); }
+</style>
+</head>
+<body>
+<header>
+  <h1>데생 인형</h1>
+  <div class="sub">관절 하나하나를 움직이는 3D 데생 인형</div>
+</header>
+<main>
+  <div class="ver">최신 버전: <b id="ver">확인 중…</b></div>
+  <a class="dl" id="win" href="https://github.com/kimhyunsu0326/Drawing-Mannequin/releases/latest/download/DrawingMannequin-Windows.exe">
+    <svg viewBox="0 0 24 24"><path d="M2 4.3 10 3.2v7.6H2zM11 3l11-1.5v9.3H11zM2 11.8h8v7.6l-8-1.1zM11 11.8h11v9.7L11 20z"/></svg>
+    Windows용 다운로드
+  </a>
+  <a class="dl" id="apk" href="https://github.com/kimhyunsu0326/Drawing-Mannequin/releases/latest/download/DrawingMannequin-Android.apk">
+    <svg viewBox="0 0 24 24"><path d="M17.6 9.5 19.3 6.6a.5.5 0 0 0-.9-.5l-1.7 3A10.4 10.4 0 0 0 12 8c-1.7 0-3.3.4-4.7 1.1L5.6 6.1a.5.5 0 0 0-.9.5l1.7 2.9A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+    Android용 다운로드
+  </a>
+  <div class="box">
+    <h2>Windows에서 실행하기</h2>
+    <ol>
+      <li>내려받은 <b>DrawingMannequin-Windows.exe</b>를 실행하면 설치 없이 바로 열려요.</li>
+      <li>"Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러주세요.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h2>Android에 설치하기</h2>
+    <ol>
+      <li>내려받은 <b>DrawingMannequin-Android.apk</b>를 열어요.</li>
+      <li>"출처를 알 수 없는 앱" 안내가 나오면 설정에서 <b>이 출처 허용</b>을 켜고 설치해요.</li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/kimhyunsu0326/Drawing-Mannequin/releases">이전 버전 보기</a>
+</footer>
+<script>
+  fetch('https://api.github.com/repos/kimhyunsu0326/Drawing-Mannequin/releases/latest')
+    .then((r) => r.ok ? r.json() : null)
+    .then((j) => { document.getElementById('ver').textContent = j && j.tag_name ? j.tag_name : '준비 중'; })
+    .catch(() => { document.getElementById('ver').textContent = '확인 불가'; });
+</script>
+</body>
+</html>
