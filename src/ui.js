@@ -18,7 +18,7 @@ export class UI {
     this.jointSliders = null;
 
     app.on('selection', () => this.renderRight());
-    app.on('mode', () => { this.renderTop(); this.renderHint(); this.updateJoy(); this.updateGizmoButtons(); });
+    app.on('mode', () => { this.renderTop(); this.renderManipFloat(); this.renderHint(); this.updateJoy(); this.updateGizmoButtons(); });
     app.on('history', () => this.renderHist());
     app.on('pose', () => this.refreshJoint());
     app.on('settings', () => { if (this.leftTab === 'scene') this.renderLeft(); });
@@ -28,6 +28,7 @@ export class UI {
     this.checkMobile();
     window.addEventListener('resize', () => this.checkMobile());
     this.renderTop();
+    this.renderManipFloat();
     this.renderHist();
     this.renderLeft();
     this.renderRight();
@@ -154,17 +155,26 @@ export class UI {
     );
     const s = $('subSeg');
     s.innerHTML = '';
+    s.style.display = a.mode === 'edit' ? 'none' : '';
     if (a.mode === 'edit') {
-      s.append(
-        el('button', { class: a.manip === 'gizmo' ? 'on' : '', text: '기즈모', onclick: () => a.setManip('gizmo') }),
-        el('button', { class: a.manip === 'drag' ? 'on' : '', text: '드래그', onclick: () => a.setManip('drag') }),
-      );
+      // 기즈모/드래그 전환은 3D 화면 위 버튼에서
     } else {
       s.append(
         el('button', { class: a.camCtl.mode === 'orbit' ? 'on' : '', text: '피사체 고정', onclick: () => a.setCamMode('orbit') }),
         el('button', { class: a.camCtl.mode === 'free' ? 'on' : '', text: '자유 이동', onclick: () => a.setCamMode('free') }),
       );
     }
+  }
+
+  renderManipFloat() {
+    const a = this.app;
+    const box = $('manipFloat');
+    box.innerHTML = '';
+    box.classList.toggle('hidden', a.mode !== 'edit');
+    box.append(
+      el('button', { class: a.manip === 'gizmo' ? 'on' : '', text: '기즈모', onclick: () => { a.setManip('gizmo'); this.toast('기즈모: 부위를 누르면 회전 기즈모가 나타나요'); } }),
+      el('button', { class: a.manip === 'drag' ? 'on' : '', text: '드래그', onclick: () => { a.setManip('drag'); this.toast('드래그: 부위를 끌면 관절이 따라와요'); } }),
+    );
   }
 
   renderHist() {
@@ -188,7 +198,7 @@ export class UI {
     } else if (a.manip === 'gizmo') {
       t = '인형의 부위를 누르면 그 관절의 회전 기즈모가 나타나요';
     } else {
-      t = '인형의 부위를 끌면 관절들이 자연스럽게 따라와요 · 골반을 끌면 몸 전체 이동';
+      t = '인형의 부위를 끌면 관절들이 자연스럽게 따라와요 · 골반을 끌면 몸 전체 이동 · 기즈모는 나타나지 않아요';
     }
     $('hint').textContent = t;
   }
@@ -445,6 +455,11 @@ export class UI {
         { label: '남자', on: p.gender === 'm', onClick: () => this.setGender(fig, 'm') },
         { label: '여자', on: p.gender === 'f', onClick: () => this.setGender(fig, 'f') },
       ]),
+      el('div', { class: 'note', text: '관절 표현' }),
+      this.btns([
+        { label: '파츠형', on: (p.style || 'seg') === 'seg', onClick: () => { a.editFigure(fig, (pp) => { pp.style = 'seg'; }, true); this.renderRight(); } },
+        { label: '매끈형', on: p.style === 'smooth', onClick: () => { a.editFigure(fig, (pp) => { pp.style = 'smooth'; }, true); this.renderRight(); } },
+      ]),
       el('div', { class: 'note', text: '인형 색상' }),
       this.palette(p.color, (i) => { fig.setColor(i); a.commit(); this.renderRight(); }),
       this.slider('유연성', { min: 0, max: 100, get: () => p.flex, set: (v) => { p.flex = v; fig.clampAll(); if (this.jointSliders) this.renderRightSoon(); }, commit }),
@@ -542,6 +557,7 @@ export class UI {
       const np = defaultParams(g);
       np.color = pp.color;
       np.flex = pp.flex;
+      np.style = pp.style || 'seg';
       Object.assign(pp, np);
     }, true);
     this.renderRight();

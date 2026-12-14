@@ -105,6 +105,7 @@ export function defaultParams(gender) {
     fine: Object.fromEntries(FINE_KEYS.map(([k]) => [k, 1])),
     flex: 50,
     color: 7,
+    style: 'seg',
   };
 }
 
@@ -136,31 +137,31 @@ export function jointOffsets(d) {
   const rootY = ankleH + shinL + thighL + hipDrop;
   o.root = [0, rootY, 0];
   o.waist1 = [0, 0.25 * T, -0.02 * B];
-  o.waist2 = [0, 0.40 * T, 0];
-  o.back1 = [0, 0.45 * T, 0];
-  o.back2 = [0, 0.45 * T, 0];
-  o.back3 = [0, 0.45 * T, -0.02 * B];
-  o.neck1 = [0, 0.52 * T, -0.02 * B];
-  o.neck2 = [0, 0.22 * B * P.neck, 0.03 * B];
-  o.head = [0, 0.18 * B * P.neck, 0.02 * B];
-  o.jaw = [0, 0.22 * Hh, 0.08 * Hh];
-  const shHalf = (female ? 0.86 : 0.98) * B * P.shoulder;
+  o.waist2 = [0, 0.38 * T, 0];
+  o.back1 = [0, 0.42 * T, 0];
+  o.back2 = [0, 0.42 * T, 0];
+  o.back3 = [0, 0.42 * T, 0];
+  o.neck1 = [0, 0.53 * T, -0.06 * B];
+  o.neck2 = [0, 0.24 * B * P.neck, 0.02 * B];
+  o.head = [0, 0.20 * B * P.neck, 0.02 * B];
+  o.jaw = [0, 0.26 * Hh, -0.02 * Hh];
+  const shHalf = (female ? 0.76 : 0.87) * B * P.shoulder;
   const hipHalf = (female ? 0.47 : 0.42) * B * P.hip;
   for (const side of ['L', 'R']) {
     const sx = side === 'L' ? 1 : -1;
-    o['clav' + side] = [sx * 0.10 * B, 0.42 * T, 0.10 * B];
-    o['shoulder' + side] = [sx * (shHalf - 0.10 * B), 0.02 * B, -0.12 * B];
-    o['elbow' + side] = [0, -(female ? 1.40 : 1.45) * B * P.upperArm, 0];
-    o['wrist' + side] = [0, -1.18 * B * P.forearm, 0];
+    o['clav' + side] = [sx * 0.10 * B, 0.38 * T, 0.10 * B];
+    o['shoulder' + side] = [sx * (shHalf - 0.10 * B), 0.0, -0.13 * B];
+    o['elbow' + side] = [0, -(female ? 1.42 : 1.47) * B * P.upperArm, 0];
+    o['wrist' + side] = [0, -1.24 * B * P.forearm, 0];
     // 엄지
-    o['thumb1' + side] = [sx * -0.03 * hs, -0.10 * hs, 0.10 * hs];
-    o['thumb2' + side] = [sx * -0.02 * hs, -0.16 * hs, 0.10 * hs];
+    o['thumb1' + side] = [sx * -0.04 * hs, -0.08 * hs, 0.09 * hs];
+    o['thumb2' + side] = [sx * -0.03 * hs, -0.17 * hs, 0.09 * hs];
     o['thumb3' + side] = [0, -0.10 * hs, 0.06 * hs];
     const fingers = {
-      index: { base: [0, -0.42, 0.13], len: [0.18, 0.11, 0.08] },
-      middle: { base: [0, -0.44, 0.04], len: [0.20, 0.12, 0.09] },
-      ring: { base: [0, -0.42, -0.05], len: [0.18, 0.11, 0.08] },
-      pinky: { base: [0, -0.38, -0.13], len: [0.14, 0.09, 0.07] },
+      index: { base: [0, -0.44, 0.125], len: [0.19, 0.115, 0.08] },
+      middle: { base: [0, -0.46, 0.042], len: [0.21, 0.13, 0.085] },
+      ring: { base: [0, -0.45, -0.042], len: [0.195, 0.12, 0.08] },
+      pinky: { base: [0, -0.41, -0.12], len: [0.15, 0.09, 0.07] },
     };
     for (const [f, v] of Object.entries(fingers)) {
       o[f + '1' + side] = [v.base[0] * hs, v.base[1] * hs, v.base[2] * hs];

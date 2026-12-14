@@ -85,7 +85,7 @@ export class App {
   _initScene() {
     const s = new THREE.Scene();
     this.scene = s;
-    this.ambient = new THREE.AmbientLight(0xffffff, 0.5);
+    this.ambient = new THREE.HemisphereLight(0xffffff, 0x6b6b6b, 0.5);
     s.add(this.ambient);
     this.fill = new THREE.DirectionalLight(0xffffff, 0.35);
     s.add(this.fill);
